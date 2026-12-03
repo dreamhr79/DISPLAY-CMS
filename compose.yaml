@@ -1,0 +1,22 @@
+services:
+  display-cms:
+    build: ./engine
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DISPLAY_CMS_PORT:-3001}:3001"
+    environment:
+      SELF_HOSTED: "true"
+      DISABLE_HOMEPAGE: "true"
+      APP_URL: "${APP_URL:-http://localhost:3001}"
+    volumes:
+      - display-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/api/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+volumes:
+  display-data:
