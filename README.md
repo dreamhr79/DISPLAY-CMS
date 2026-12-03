@@ -2,7 +2,11 @@
 
 Professional Digital Signage System za vlastiti server.
 
-## Početna verzija
+## cPanel instalacija
+
+DISPLAY CMS ima zasebnu ulaznu datoteku za cPanel Application Manager (Passenger). Podržani cPanel paket mora imati Node.js 22.14 ili noviji, WebSocket i trajnu pohranu. Video se može prenijeti i bez FFmpega. Pogledaj [instalaciju na cPanelu](docs/cpanel.md).
+
+## Docker i lokalna instalacija
 
 ScreenTinker 3.2.6 je tehnička osnova. Podmodul `engine` zaključan je na reviziju `64c8a1b14bf74daa7662bcb282d857febfb5a8bc`. Prvi checkout preuzima cijeli izvorni kod servera, administratorskog sučelja i playera, zajedno s izvornim licencama.
 

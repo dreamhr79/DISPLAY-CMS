@@ -88,3 +88,19 @@ jobs:
           name: DISPLAY-Android-TV-baseline
           path: engine/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+  cpanel-entrypoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: engine/server/package-lock.json
+      - run: npm ci --omit=dev --prefix engine/server
+      - run: node scripts/check-cpanel.cjs
