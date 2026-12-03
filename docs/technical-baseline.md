@@ -13,10 +13,11 @@ Pregledana revizija ScreenTinkera je `64c8a1b14bf74daa7662bcb282d857febfb5a8bc` 
 ## Provjere i sigurnost
 
 - Instalacija servera iz lockfilea i lokalno pokretanje s čistim direktorijem podataka prošli su na Node.js 24 uz `ST_SQLITE_DRIVER=node`. Status API vratio je verziju 3.2.6, administratorski ulaz HTTP 200, a zahtjev za uređaje bez prijave HTTP 401.
+- Ciljani skup od 32 testa prošao je lokalno. Šira lokalna provjera uključuje neuspjela izvršavanja, među njima lokalni DNS ne razrješava apsolutno ime localhost. Cijeli skup se izvršava zasebno u GitHub Actions.
 - Statička provjera upstreama prijavila je nula novih nalaza u odnosu na svoju bazu. npm audit izvještaj prikazao je nula prijavljenih ranjivosti produkcijskih paketa. Ti rezultati obuhvaćaju domet alata i pregledanu reviziju.
-- Provjera licenci na 404 produkcijska paketa prošla je bez zabranjenih ili nerazriješenih licenci. Licenca servera je MIT. Android runtime classpath ima zasebnu provjeru u CI-u.
+- Provjera licenci na 404 produkcijska paketa prošla je bez zabranjenih ili nerazriješenih licenci. Licenca servera je MIT. Android release runtime classpath ima zasebnu provjeru u CI-u.
 - Server koristi kontrole autentikacije i izolacije radnih prostora te `server/lib/ssrf-guard.js` za korisnički zadane vanjske izvore. Android manifest dopušta cleartext za LAN scenarije. Za VPS koristi HTTPS, konfiguriraj `APP_URL` i obavi početnu registraciju prije javnog pristupa. Dodatke tretiraj kao pouzdani izvršni kod na serveru.
-- Lokalna Gradle provjera zaustavljena je pri dohvaćanju Gradle distribucije. Docker CLI i daemon nisu dostupni u lokalnom okruženju. GitHub Actions ima zasebne poslove za oba slučaja.
+- Docker gradnja iz izvora i provjere aktivnog servisa prošle su na GitHub Actions. Lokalna Gradle provjera zaustavljena je pri dohvaćanju distribucije. CI za razvojni APK primjenjuje zakrpu koja vraća standardno debug potpisivanje. Produkcijski potpis nije dio repozitorija.
 
 ## Status faza
 

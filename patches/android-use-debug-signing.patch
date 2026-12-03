@@ -1,0 +1,13 @@
+diff --git a/android/app/build.gradle.kts b/android/app/build.gradle.kts
+--- a/android/app/build.gradle.kts
++++ b/android/app/build.gradle.kts
+@@ -64,9 +64,6 @@ android {
+     }
+ 
+     buildTypes {
+-        debug {
+-            signingConfig = signingConfigs.getByName("release")
+-        }
+         release {
+             isMinifyEnabled = false
+             signingConfig = signingConfigs.getByName("release")
